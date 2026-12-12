@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little message for you</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#f7f7f5;color:#234b61;
+       font-family:Georgia,"Trebuchet MS",sans-serif;display:grid;place-items:center;overflow:hidden}
+  .stage{width:min(92vw,620px);height:min(78vh,520px);min-height:390px;
+         background:#fff;border-radius:24px;box-shadow:0 18px 60px #20304018;
+         display:flex;flex-direction:column;align-items:center;justify-content:center;
+         position:relative;overflow:hidden}
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+         justify-content:center;transition:opacity .8s ease}
+  .cat-scene{animation:catScene 7s forwards}
+  .love-scene{opacity:0;animation:loveScene 7s forwards}
+  .cat{font-size:76px;filter:grayscale(1);position:absolute;left:-120px;top:44%;
+       animation:catMove 3.5s ease-in-out forwards}
+  .cat:after{content:"";position:absolute;width:82px;height:12px;background:#111;
+       border-radius:50%;left:8px;bottom:-3px;z-index:-1}
+  .cat-text{font-size:clamp(19px,4vw,27px);font-weight:bold;position:absolute;
+       left:calc(50% - 35px);top:49%;opacity:0;animation:textIn 1s 1.1s forwards}
+  .love-title{font-size:clamp(25px,5vw,34px);font-weight:bold;letter-spacing:1px;margin-bottom:16px}
+  .bunny{font-size:112px;line-height:1;animation:bounce 1.6s ease-in-out infinite}
+  .hearts{font-size:25px;letter-spacing:9px;margin-top:-4px;animation:float 2s ease-in-out infinite}
+  .play{margin-top:28px;border:0;border-radius:999px;padding:11px 22px;background:#edf2f3;
+        color:#34596b;font-size:14px;cursor:pointer;box-shadow:0 3px 10px #00000010}
+  .play:hover{background:#dfeaec}
+  .signature{position:absolute;bottom:18px;font:12px Arial,sans-serif;color:#a4adb1}
+  @keyframes catMove{0%{left:-120px;transform:translateY(0)}45%{left:42%;transform:translateY(-12px)}70%{left:42%;transform:translateY(0)}100%{left:110%;transform:translateY(0)}}
+  @keyframes textIn{to{opacity:1;transform:translateX(10px)}}
+  @keyframes catScene{0%,43%{opacity:1}60%,100%{opacity:0;visibility:hidden}}
+  @keyframes loveScene{0%,48%{opacity:0}66%,100%{opacity:1}}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media(max-width:420px){.stage{min-height:360px}.cat{font-size:64px}.bunny{font-size:96px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Animated love message">
+  <section class="scene cat-scene">
+    <div class="cat" aria-hidden="true">🐈‍⬛</div>
+    <div class="cat-text">I Love You</div>
+  </section>
+  <section class="scene love-scene">
+    <div class="love-title">I Love You</div>
+    <div class="bunny" aria-hidden="true">🐰</div>
+    <div class="hearts" aria-hidden="true">♥ ♡ ♥</div>
+    <button class="play" onclick="replay()">Play Again</button>
+  </section>
+  <div class="signature">made with a little love</div>
+</main>
+<script>
+function replay(){
+  document.querySelectorAll('.cat-scene,.love-scene').forEach(el=>{
+    el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+  });
+  document.querySelector('.cat').style.animation='none';
+  void document.querySelector('.cat').offsetWidth;
+  document.querySelector('.cat').style.animation='';
+  document.querySelector('.cat-text').style.animation='none';
+  void document.querySelector('.cat-text').offsetWidth;
+  document.querySelector('.cat-text').style.animation='';
+}
+</script>
+</body>
+</html>
